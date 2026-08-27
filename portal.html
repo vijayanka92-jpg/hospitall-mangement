@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare - Patient Portal & Hospital System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    background: #f4f8fb;
+    color: #183b56;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background: #087f8c;
+    color: white;
+    padding: 14px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: white;
+}
+
+.menu-btn {
+    font-size: 25px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+nav {
+    display: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: opacity 0.2s;
+}
+
+nav a:hover {
+    opacity: 0.85;
+}
+
+.nav-admin-btn {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+.nav-admin-btn:hover {
+    background: white;
+    color: #087f8c !important;
+}
+
+/* MOBILE NAV */
+nav.active {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 15px;
+}
+
+/* HERO */
+.hero {
+    padding: 65px 6%;
+    background: linear-gradient(135deg, #087f8c, #32a8a8);
+    color: white;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.hero p {
+    margin-bottom: 25px;
+    font-size: 17px;
+    opacity: 0.95;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: #087f8c;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.primary {
+    background: #087f8c;
+    color: white;
+}
+
+.primary:hover {
+    background: #066670;
+}
+
+/* GENERAL */
+section {
+    padding: 50px 6%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 28px;
+    color: #183b56;
+}
+
+.section-title p {
+    color: #657786;
+    margin-top: 4px;
+}
+
+/* STATS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.stat {
+    background: white;
+    padding: 22px;
+    text-align: center;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 1px solid #eef2f5;
+}
+
+.stat h3 {
+    color: #087f8c;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+/* CARDS */
+.grid {
+    display: grid;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 1px solid #eef2f5;
+}
+
+.card h3 {
+    color: #087f8c;
+    margin-bottom: 8px;
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+/* DOCTORS */
+.doctor {
+    text-align: center;
+}
+
+.doctor-avatar {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 12px auto;
+    border-radius: 50%;
+    background: #d9f3f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+}
+
+.doctor button {
+    margin-top: 14px;
+    width: 100%;
+}
+
+/* APPOINTMENT */
+.form-box {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 1px solid #eef2f5;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #334e68;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccd9e0;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #087f8c;
+    box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.15);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: grid;
+    gap: 15px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #087f8c;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.dashboard-card strong {
+    display: block;
+    font-size: 24px;
+    color: #087f8c;
+    margin-top: 4px;
+}
+
+/* BED MANAGEMENT */
+.bed {
+    text-align: center;
+}
+
+.available {
+    color: #16803c;
+    font-weight: bold;
+}
+
+.occupied {
+    color: #d9534f;
+    font-weight: bold;
+}
+
+/* EMERGENCY */
+.emergency {
+    background: #fff5f5;
+    border-top: 4px solid #d9534f;
+    border-radius: 16px;
+}
+
+.emergency h2 {
+    color: #c62828;
+}
+
+.emergency-btn {
+    background: #c62828;
+    color: white;
+}
+
+.emergency-btn:hover {
+    background: #a81c1c;
+}
+
+/* BILLING */
+.bill-total {
+    font-size: 26px;
+    font-weight: bold;
+    color: #087f8c;
+    margin: 15px 0;
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+}
+
+/* FOOTER */
+footer {
+    background: #12344d;
+    color: white;
+    padding: 40px 6%;
+    text-align: center;
+    margin-top: 30px;
+}
+
+footer p {
+    margin: 6px;
+    opacity: 0.85;
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 5px;
+    box-shadow: 0 -3px 15px rgba(0,0,0,0.1);
+    z-index: 999;
+}
+
+.bottom-nav a {
+    text-decoration: none;
+    color: #087f8c;
+    font-size: 12px;
+    text-align: center;
+}
+
+.bottom-nav span {
+    display: block;
+    font-size: 20px;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.modal-box {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.close {
+    float: right;
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: #829ab1;
+}
+
+.close:hover {
+    color: #102a43;
+}
+
+/* DESKTOP */
+@media (min-width: 768px) {
+    .menu-btn {
+        display: none;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+    }
+
+    nav.active {
+        flex-direction: row;
+    }
+
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .dashboard {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .bottom-nav {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="navbar">
+        <a href="#home" class="logo">🏥 MediCare</a>
+
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle Menu">☰</button>
+
+        <nav id="nav">
+            <a href="#home">Home</a>
+            <a href="#doctors">Doctors</a>
+            <a href="#departments">Departments</a>
+            <a href="#appointment">Appointment</a>
+            <a href="#records">Records</a>
+            <a href="#contact">Contact</a>
+            <a href="standalone_preview.html" class="nav-admin-btn">⚡ Staff Dashboard</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Smart Healthcare Management</h1>
+
+        <p>
+            Manage appointments, doctors, patients, and medical services
+            from one seamless healthcare platform.
+        </p>
+
+        <a href="#appointment" class="btn">📅 Book Appointment</a>
+    </div>
+</section>
+
+<!-- STATS -->
+<section>
+    <div class="section-title">
+        <h2>Hospital Overview</h2>
+        <p>Quality healthcare at your fingertips</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>120+</h3>
+            <p>Specialists</p>
+        </div>
+
+        <div class="stat">
+            <h3>15</h3>
+            <p>Departments</p>
+        </div>
+
+        <div class="stat">
+            <h3>85</h3>
+            <p>Available Beds</p>
+        </div>
+
+        <div class="stat">
+            <h3>12K+</h3>
+            <p>Patients Treated</p>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+    <div class="section-title">
+        <h2>About Our Hospital</h2>
+    </div>
+
+    <div class="card">
+        <h3>🏥 Trusted Healthcare Excellence</h3>
+
+        <p>
+            MediCare Hospital provides modern healthcare services with
+            experienced doctors, advanced diagnostic facilities, and patient-focused care.
+        </p>
+
+        <br>
+
+        <p>
+            Our digital hospital management system makes healthcare services, appointments,
+            and health records easier to access anytime, anywhere.
+        </p>
+    </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section id="departments">
+    <div class="section-title">
+        <h2>Our Departments</h2>
+        <p>Specialized healthcare services</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">❤️</div>
+            <h3>Cardiology</h3>
+            <p>Specialized heart and cardiovascular care with advanced ECG & catheterization facilities.</p>
+            <br>
+            <button class="btn primary" onclick="showMessage('Cardiology Department: Inpatient & Outpatient 24/7 consultation available.')">
+                View Details
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧠</div>
+            <h3>Neurology</h3>
+            <p>Diagnosis and treatment of complex neurological conditions and neuro-rehabilitation.</p>
+            <br>
+            <button class="btn primary" onclick="showMessage('Neurology Department: Brain MRI, EEG and Stroke Emergency Unit.')">
+                View Details
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🦴</div>
+            <h3>Orthopedics</h3>
+            <p>Bone, joint, spine, and muscle surgery, trauma management and sports medicine.</p>
+            <br>
+            <button class="btn primary" onclick="showMessage('Orthopedics Department: Joint replacements, physiotherapy and fracture clinic.')">
+                View Details
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">👶</div>
+            <h3>Pediatrics</h3>
+            <p>Compassionate healthcare, vaccinations, and neonatal intensive care for children.</p>
+            <br>
+            <button class="btn primary" onclick="showMessage('Pediatrics Department: Child wellness clinics & 24/7 NICU coverage.')">
+                View Details
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧴</div>
+            <h3>Dermatology</h3>
+            <p>Advanced clinical skin, hair, laser, and dermatological healthcare services.</p>
+            <br>
+            <button class="btn primary" onclick="showMessage('Dermatology Department: Allergy testing, cosmetic & medical dermatology.')">
+                View Details
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🩺</div>
+            <h3>General Medicine</h3>
+            <p>Complete primary care, lifestyle illness management, and preventative health checks.</p>
+            <br>
+            <button class="btn primary" onclick="showMessage('General Medicine: Comprehensive annual wellness and OPD care.')">
+                View Details
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+    <div class="section-title">
+        <h2>Our Senior Consultants</h2>
+        <p>Meet our experienced medical professionals</p>
+    </div>
+
+    <div class="grid">
+        <div class="card doctor">
+            <div class="doctor-avatar">👨‍⚕️</div>
+            <h3>Dr. Arun Kumar</h3>
+            <p style="color: #087f8c; font-weight: bold;">Senior Cardiologist</p>
+            <p style="color: #657786; font-size: 14px;">Experience: 12 years</p>
+
+            <button class="btn primary" onclick="selectDoctor('Dr. Arun Kumar', 'Cardiology')">
+                Book Appointment
+            </button>
+        </div>
+
+        <div class="card doctor">
+            <div class="doctor-avatar">👩‍⚕️</div>
+            <h3>Dr. Priya Sharma</h3>
+            <p style="color: #087f8c; font-weight: bold;">Chief Neurologist</p>
+            <p style="color: #657786; font-size: 14px;">Experience: 10 years</p>
+
+            <button class="btn primary" onclick="selectDoctor('Dr. Priya Sharma', 'Neurology')">
+                Book Appointment
+            </button>
+        </div>
+
+        <div class="card doctor">
+            <div class="doctor-avatar">👨‍⚕️</div>
+            <h3>Dr. Rahul Singh</h3>
+            <p style="color: #087f8c; font-weight: bold;">Orthopedic Surgeon</p>
+            <p style="color: #657786; font-size: 14px;">Experience: 8 years</p>
+
+            <button class="btn primary" onclick="selectDoctor('Dr. Rahul Singh', 'Orthopedics')">
+                Book Appointment
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section id="appointment">
+    <div class="section-title">
+        <h2>Book an Appointment</h2>
+        <p>Schedule your consultation with our specialist doctors</p>
+    </div>
+
+    <div class="form-box">
+        <form id="appointmentForm">
+            <div class="form-group">
+                <label for="patientName">Patient Full Name</label>
+                <input type="text" id="patientName" placeholder="e.g. Ramesh Chandra" required>
+            </div>
+
+            <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div>
+                    <label for="age">Age</label>
+                    <input type="number" id="age" min="1" max="120" placeholder="e.g. 32" required>
+                </div>
+                <div>
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="e.g. 9876543210" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <select id="department" required>
+                    <option value="">Select Department</option>
+                    <option>Cardiology</option>
+                    <option>Neurology</option>
+                    <option>Orthopedics</option>
+                    <option>Pediatrics</option>
+                    <option>Dermatology</option>
+                    <option>General Medicine</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="doctor">Preferred Doctor</label>
+                <select id="doctor" required>
+                    <option value="">Select Doctor</option>
+                    <option>Dr. Arun Kumar</option>
+                    <option>Dr. Priya Sharma</option>
+                    <option>Dr. Rahul Singh</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div>
+                    <label for="date">Appointment Date</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div>
+                    <label for="time">Appointment Time</label>
+                    <select id="time" required>
+                        <option value="">Select Time</option>
+                        <option>09:00 AM</option>
+                        <option>10:00 AM</option>
+                        <option>11:00 AM</option>
+                        <option>02:00 PM</option>
+                        <option>03:00 PM</option>
+                        <option>04:00 PM</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="reason">Reason for Visit / Symptoms</label>
+                <textarea id="reason" rows="3" placeholder="Brief description of your health concern..."></textarea>
+            </div>
+
+            <button class="btn primary" type="submit" style="width: 100%; font-size: 16px; padding: 14px;">
+                Confirm & Book Appointment
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- PATIENT DASHBOARD -->
+<section>
+    <div class="section-title">
+        <h2>Patient Portal Quick View</h2>
+        <p>Live summary of your patient portal account</p>
+    </div>
+
+    <div class="dashboard">
+        <div class="dashboard-card">
+            <span style="color: #657786; font-size: 13px;">Patient ID</span>
+            <strong>MC10245</strong>
+        </div>
+
+        <div class="dashboard-card">
+            <span style="color: #657786; font-size: 13px;">Active Appointments</span>
+            <strong>04</strong>
+        </div>
+
+        <div class="dashboard-card">
+            <span style="color: #657786; font-size: 13px;">Medical Records</span>
+            <strong>12</strong>
+        </div>
+
+        <div class="dashboard-card">
+            <span style="color: #657786; font-size: 13px;">Pending Bills</span>
+            <strong>₹2,500</strong>
+        </div>
+    </div>
+</section>
+
+<!-- MEDICAL RECORDS -->
+<section id="records">
+    <div class="section-title">
+        <h2>Electronic Health Records</h2>
+        <p>Your confidential healthcare data</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>🩺 Previous Consultation</h3>
+            <p><strong>Doctor:</strong> Dr. Arun Kumar</p>
+            <p><strong>Date:</strong> 12 Aug 2026</p>
+            <p><strong>Diagnosis:</strong> Routine cardiovascular check-up</p>
+            <br>
+            <button class="btn primary" onclick="showMessage('Consultation Notes: Normal ECG, BP 120/80. Next follow up in 6 months.')">
+                View Notes
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>💊 Active Prescription</h3>
+            <p><strong>Issued by:</strong> Dr. Priya Sharma</p>
+            <p><strong>Status:</strong> Dispensed at Pharmacy</p>
+            <p><strong>Medications:</strong> 2 active courses</p>
+            <br>
+            <button class="btn primary" onclick="showMessage('Prescriptions:\n1. Paracetamol 500mg (SOS)\n2. Multivitamin Mineral once daily')">
+                View Prescription
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>🧪 Diagnostic Lab Report</h3>
+            <p><strong>Test:</strong> Complete Blood Count (CBC)</p>
+            <p><strong>Date:</strong> 20 Aug 2026</p>
+            <p><strong>Status:</strong> <span style="color: #16803c; font-weight: bold;">Verified & Ready</span></p>
+            <br>
+            <button class="btn primary" onclick="showMessage('CBC Report: Hemoglobin 14.2 g/dL, WBC 7,400. All parameters normal.')">
+                Download PDF
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- BILLING -->
+<section>
+    <div class="section-title">
+        <h2>Billing & Invoices</h2>
+        <p>Itemized hospital charges</p>
+    </div>
+
+    <div class="card" style="max-width: 600px; margin: 0 auto;">
+        <div style="display: flex; justify-content: space-between; padding: 6px 0;">
+            <span>Consultation Fee:</span>
+            <strong>₹1,000</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 0;">
+            <span>Laboratory Investigations:</span>
+            <strong>₹800</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 0;">
+            <span>Pharmacy & Supplies:</span>
+            <strong>₹500</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 0;">
+            <span>Day-care Room Charges:</span>
+            <strong>₹200</strong>
+        </div>
+
+        <hr style="margin: 12px 0; border: none; border-top: 1px dashed #ccd9e0;">
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Total Payable:</span>
+            <span class="bill-total">₹2,500</span>
+        </div>
+
+        <button class="btn primary" style="width: 100%; margin-top: 15px;" onclick="showMessage('Invoice #INV-2026-992 generated. Receipt sent to your registered phone & email.')">
+            Pay Online / View Invoice
+        </button>
+    </div>
+</section>
+
+<!-- BED MANAGEMENT -->
+<section>
+    <div class="section-title">
+        <h2>Hospital Bed Availability</h2>
+        <p>Real-time occupancy status</p>
+    </div>
+
+    <div class="grid">
+        <div class="card bed">
+            <h3>Total Capacity</h3>
+            <h2 style="font-size: 32px; margin-top: 8px;">250</h2>
+            <p style="color: #657786; font-size: 13px; margin-top: 4px;">Across all specialized wards</p>
+        </div>
+
+        <div class="card bed">
+            <h3>Available Free Beds</h3>
+            <h2 class="available" style="font-size: 32px; margin-top: 8px;">85</h2>
+            <p style="color: #16803c; font-size: 13px; margin-top: 4px;">Ready for immediate admission</p>
+        </div>
+
+        <div class="card bed">
+            <h3>Occupied Beds</h3>
+            <h2 class="occupied" style="font-size: 32px; margin-top: 8px;">165</h2>
+            <p style="color: #d9534f; font-size: 13px; margin-top: 4px;">66% bed occupancy rate</p>
+        </div>
+    </div>
+</section>
+
+<!-- EMERGENCY -->
+<section class="emergency">
+    <div class="section-title">
+        <h2>🚑 24/7 Emergency & Trauma Center</h2>
+        <p>Immediate critical medical care and ambulance response</p>
+    </div>
+
+    <div class="card" style="text-align: center; border-color: #ffcdd2;">
+        <h3>Emergency Resuscitation & Code Red Unit</h3>
+        <p style="margin: 10px 0;">
+            Our trauma team, ICU intensivists, and rapid response ambulances are on standby 24 hours a day, 7 days a week.
+        </p>
+        <p style="font-size: 18px; font-weight: bold; color: #c62828; margin: 12px 0;">
+            Emergency Hotline: 108 / +91 98765 43210
+        </p>
+        <button class="btn emergency-btn" onclick="showMessage('🚑 Emergency dispatch alerted. An ambulance team has been notified.')">
+            🚨 Call Emergency Ambulance
+        </button>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="section-title">
+        <h2>Contact & Hospital Location</h2>
+        <p>Get in touch with our helpdesk</p>
+    </div>
+
+    <div class="card contact" style="max-width: 600px; margin: 0 auto;">
+        <p>📍 <strong>Address:</strong> MediCare Multi-Speciality Hospital, Health City, Main Road</p>
+        <p>📞 <strong>Helpline:</strong> +91 98765 43210</p>
+        <p>✉️ <strong>Email:</strong> support@medicare-hospital.example</p>
+        <p>🕒 <strong>OPD Timings:</strong> Mon - Sat: 8:00 AM - 8:00 PM (Emergency: 24/7)</p>
+
+        <br>
+
+        <button class="btn primary" onclick="showMessage('Thank you for contacting MediCare! Our patient relations team will call you shortly.')">
+            Send Inquiry
+        </button>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3 style="font-size: 20px; margin-bottom: 6px;">🏥 MediCare Hospital</h3>
+    <p>Smart Healthcare & Patient Management Platform</p>
+    <p style="font-size: 13px; margin-top: 12px;">© 2026 MediCare Hospital. All rights reserved.</p>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="bottom-nav">
+    <a href="#home">
+        <span>🏠</span>
+        Home
+    </a>
+
+    <a href="#doctors">
+        <span>👨‍⚕️</span>
+        Doctors
+    </a>
+
+    <a href="#appointment">
+        <span>📅</span>
+        Book
+    </a>
+
+    <a href="#records">
+        <span>📋</span>
+        Records
+    </a>
+
+    <a href="#contact">
+        <span>📞</span>
+        Contact
+    </a>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <button class="close" onclick="closeModal()">×</button>
+        <h2 style="color: #087f8c; margin-bottom: 12px;">✅ Confirmation</h2>
+        <p id="modalMessage" style="color: #334e68; font-size: 15px;"></p>
+        <br>
+        <button class="btn primary" onclick="closeModal()" style="padding: 10px 25px;">
+            OK
+        </button>
+    </div>
+</div>
+
+<script>
+/* MOBILE MENU */
+function toggleMenu() {
+    document.getElementById("nav").classList.toggle("active");
+}
+
+/* MODAL */
+function showMessage(message) {
+    document.getElementById("modalMessage").innerText = message;
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+/* DOCTOR SELECTION */
+function selectDoctor(doctorName, departmentName) {
+    document.getElementById("doctor").value = doctorName;
+    if (departmentName) {
+        document.getElementById("department").value = departmentName;
+    }
+    document.getElementById("appointment").scrollIntoView({ behavior: "smooth" });
+}
+
+/* APPOINTMENT FORM */
+document.getElementById("appointmentForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const patient = document.getElementById("patientName").value;
+    const doctor = document.getElementById("doctor").value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+    const dept = document.getElementById("department").value;
+
+    showMessage(
+        "🎉 Appointment confirmed for " +
+        patient +
+        " with " +
+        doctor +
+        " (" + dept + ")" +
+        " on " +
+        date +
+        " at " +
+        time +
+        "."
+    );
+
+    this.reset();
+});
+
+/* CLOSE MODAL WHEN CLICKING OUTSIDE */
+window.onclick = function(event) {
+    const modal = document.getElementById("modal");
+    if (event.target === modal) {
+        closeModal();
+    }
+};
+
+/* Set default appointment date to tomorrow */
+window.addEventListener('DOMContentLoaded', () => {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const dateStr = tomorrow.toISOString().split('T')[0];
+    const dateInput = document.getElementById('date');
+    if (dateInput) {
+        dateInput.value = dateStr;
+        dateInput.min = new Date().toISOString().split('T')[0];
+    }
+});
+</script>
+
+</body>
+</html>
